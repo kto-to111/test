@@ -102,25 +102,25 @@ function UploadPageCW3() {
     let uwuFightLog = document.getElementById('uwu-Compacted-Fight-Log');
 
     if (uwuFightLog){
-    //   console.warn('uwu есть')
+    //   console.warn('есть')
         uwuFightLog.style.color = settings.colorText;
 
         const observer = new MutationObserver((mutations, observer) => {
-            const element = document.getElementById('uwu-team-settings'); // тут твой селектор
+            const element = document.getElementById('uwu-team-settings'); 
             if (element) {
-                element.style.color = settings.colorText; // пример изменения стиля
-                observer.disconnect(); // как только нашли - отключаем слежение
+                element.style.color = settings.colorText; 
+                observer.disconnect(); 
             }
         });
 
         observer.observe(document.body, { childList: true, subtree: true });
     }
     else {
-    //    console.warn('uwu нет')
+    //    console.warn('нет')
         fightLog.style.color = settings.colorText;
     }
     // ====================================================================================================================
-    //             ЗВУК БЛОКА афигеть идите нахй
+    //             
     // ====================================================================================================================
 
     let blockKey = false;
@@ -162,7 +162,6 @@ function UploadPageCW3() {
 
     const errorElement = document.getElementById('error');
 
-    // Список фраз, при которых нужно скрывать элемент
     const forbiddenTexts = [
         "перехода с одного места в другое",
         "Я слышу",
@@ -171,13 +170,13 @@ function UploadPageCW3() {
     function checkText() {
         const currentText = errorElement.textContent.trim();
 
-        // Проверяем: содержит ли текст хоть одну запрещённую фразу
+        
         const isForbidden = forbiddenTexts.some(forbidden => currentText.includes(forbidden));
 
         if (isForbidden) {
-            errorElement.style.display = 'none'; // если найден запрещённый текст, скрываем
+            errorElement.style.display = 'none'; 
         } else {
-            errorElement.style.display = 'block'; // если всё ок, показываем
+            errorElement.style.display = 'block';
         }
     }
     const observer = new MutationObserver(checkText);
